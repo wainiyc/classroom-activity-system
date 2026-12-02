@@ -1,0 +1,11 @@
+# 禁止通过浏览器直接访问 config 目录（内含数据库密码）
+# Apache 2.4 / 2.2 均兼容。Nginx 用户请在站点配置中加：
+#   location ^~ /config/ { deny all; }
+
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>

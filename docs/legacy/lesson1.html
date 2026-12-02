@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html data-page-node-id="qqP5GLbNCV2rJQu1Eg6VZO" lang="zh-CN">
+<head data-page-node-id="LO9incwvNIKS98mcdTYR48">
+<script>
+/* OLD_BROWSER_COMPAT · BUILD_20261109C —— 老浏览器兼容 + 故障可见化
+   用 Ctrl+U 查看网页源代码搜 BUILD_20261109C，可确认服务器上是最新版。 */
+(function(){
+  /* ① 出错可见化：机房不便按 F12，任何脚本错误直接显示在页面最上方 */
+  var shown = false;
+  window.__classroomError = function(text){
+    if (shown) return; shown = true;
+    function put(){
+      if (!document.body || !document.createElement) { setTimeout(put, 100); return; }
+      var d = document.createElement('div');
+      d.setAttribute('style', 'position:relative;z-index:100000;padding:10px 14px;' +
+        'background:#fdecea;color:#a12c22;border-bottom:2px solid #e0483d;' +
+        'font:14px/1.7 "Microsoft YaHei",sans-serif;word-break:break-all');
+      d.appendChild(document.createTextNode('【页面脚本出错】' + text + '　请把这行字告诉老师'));
+      document.body.insertBefore(d, document.body.firstChild);
+    }
+    put();
+  };
+  window.onerror = function(msg, url, line){
+    window.__classroomError(msg + '（第 ' + line + ' 行）');
+    return false;
+  };
+})();
+(function(){
+  'use strict';
+  /* ② 缺失的原生 API 打底 */
+  try {
+    if (window.NodeList && !NodeList.prototype.forEach && Array.prototype.forEach) {
+      NodeList.prototype.forEach = Array.prototype.forEach;
+    }
+  } catch (e) {}
+  try {
+    if (window.HTMLCollection && !HTMLCollection.prototype.forEach && Array.prototype.forEach) {
+      HTMLCollection.prototype.forEach = Array.prototype.forEach;
+    }
+  } catch (e) {}
+  if (typeof window.fetch === 'function') return;
+  if (!window.Promise || !window.XMLHttpRequest) return;
+  window.fetch = function(url, opt){
+    opt = opt || {};
+    return new Promise(function(resolve, reject){
+      var xhr = new XMLHttpRequest();
+      try { xhr.open(opt.method || 'GET', url, true); } catch(e){ reject(e); return; }
+      if (opt.headers) {
+        for (var k in opt.headers) {
+          if (Object.prototype.hasOwnProperty.call(opt.headers, k)) {
+            try { xhr.setRequestHeader(k, opt.headers[k]); } catch(e){}
+          }
+        }
+      }
+      xhr.onreadystatechange = function(){
+        if (xhr.readyState !== 4) return;
+        var text = xhr.responseText;
+        resolve({
+          ok: (xhr.status >= 200 && xhr.status < 300),
+          status: xhr.status,
+          json: function(){
+            return Promise.resolve().then(function(){
+              try { return JSON.parse(text); } catch(e){ return null; }
+            });
+          }
+        });
+      };
+      xhr.onerror = function(){ reject(new TypeError('网络请求失败')); };
+      try { xhr.send(opt.body || null); } catch(e){ reject(e); }
+    });
+  };
+})();
+/* ③ 内核检测：360 切到「兼容模式」用 IE 内核，补不全，给出明确指引 */
+(function(){
+  function ready(fn){
+    if (document.addEventListener) { document.addEventListener('DOMContentLoaded', fn, false); }
+    else if (document.attachEvent) {
+      document.attachEvent('onreadystatechange', function(){ if (document.readyState === 'complete') fn(); });
+    } else { window.onload = fn; }
+  }
+  ready(function(){
+    var probe = document.createElement('div');
+    if (('classList' in probe) && ('dataset' in probe) && !document.documentMode) return;
+    window.__classroomError('当前是「兼容模式」（IE 内核），请点地址栏的闪电图标切到「极速模式」后刷新');
+  });
+})();
+/* ④ 启动自检：学习页按钮若没绑上事件，直接报出来，不再表现为「点了没反应」 */
+(function(){
+  function ready(fn){
+    if (document.addEventListener) { document.addEventListener('DOMContentLoaded', fn, false); }
+    else if (document.attachEvent) {
+      document.attachEvent('onreadystatechange', function(){ if (document.readyState === 'complete') fn(); });
+    } else { window.onload = fn; }
+  }
+  ready(function(){
+    setTimeout(function(){
+      if (!document.getElementById) return;
+      var btn = document.getElementById('nextPage');
+      if (btn && typeof btn.onclick !== 'function') {
+        window.__classroomError('「已学习完」按钮未能初始化（脚本中途出错）');
+      }
+    }, 300);
+  });
+})();
+</script>
+<script data-page-node-id="wpyA1g4EBSNcJtJiu18z5E" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="wiTvmwHOAjZZGqM5yYgX2y" charset="UTF-8">
+<meta data-page-node-id="yuts4WEnweCDZHwjRrYRVq" content="width=device-width, initial-scale=1" name="viewport">
+<link data-page-node-id="oJ0G8GDsxFQ9pvRalTa4s6" href="data:," rel="icon">
+<title data-page-node-id="dh0P2FxWAE41QXBAJ3FYED" data-pnid-children="4Bl81DqXlZOFg9ou1FcUMe">第一关 · 学会打字，交上你的名字</title>
+<style data-page-node-id="pkpyZGaG7I8MX59ouMeBvE" data-pnid-children="JYJDYHWz0AUugo6wWXaRlh">
+  :root{ --blue:#1a56b0; --bg:#f5f8ff; --line:#d6e2f5; --ok:#1a7f43; --gold:#e8a900; --silver:#9aa7b8; --bronze:#c07a3e; }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:var(--bg);color:#22314a;font-size:18px;line-height:1.7}
+  .wrap{max-width:860px;margin:0 auto;padding:18px 16px 50px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  h1{font-size:23px;color:var(--blue);margin:0}
+  .steps{font-size:14px;color:#5b6b85}
+  .steps b{color:var(--blue)}
+  .card{background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+  .card h2{font-size:20px;margin:0 0 10px;color:var(--blue)}
+  .card h2 .n{display:inline-block;background:var(--blue);color:#fff;border-radius:8px;width:28px;height:28px;line-height:28px;text-align:center;font-size:15px;margin-right:8px}
+  ul{margin:8px 0;padding-left:24px}li{margin:5px 0}b{color:#0d3d80}
+  .key{display:inline-block;border:2px solid #8ea6cc;border-bottom-width:4px;border-radius:6px;background:#f0f5ff;padding:1px 10px;font-size:15px;color:#0d3d80;font-weight:bold}
+  .badge{display:inline-block;min-width:28px;text-align:center;border:1px solid #9bb2d8;border-radius:5px;background:#eaf1ff;padding:0 7px;font-weight:bold;color:#0d3d80}
+  .note{background:#fff8e6;border-left:5px solid #f0a500;padding:9px 13px;border-radius:6px;margin:10px 0;font-size:16px}
+  .btn{display:inline-block;border:2px solid var(--blue);background:var(--blue);color:#fff;border-radius:12px;padding:11px 24px;font-size:18px;cursor:pointer;font-family:inherit}
+  .btn:hover{background:#12468f}.btn.ghost{background:#fff;color:var(--blue)}
+  .btn.gray{background:#eef2f8;color:#405675;border-color:#c9d5e8}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .center{text-align:center;margin:18px 0}
+  .hidden{display:none}
+  .foot{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+  .pageno{font-size:15px;color:#5b6b85}
+
+  /* 模拟鼠标 */
+  .mouseArea{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:12px}
+  .mouse{width:132px;height:196px;border:3px solid #8ea6cc;border-radius:50% 50% 44% 44%/38% 38% 60% 60%;background:linear-gradient(#fff,#eef4ff);position:relative;overflow:hidden;flex:none}
+  .mouse:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:#dbe5f5}
+  .mbtn{position:absolute;top:0;height:82px;cursor:pointer;border:none;font-family:inherit;font-size:13px;color:#6b7b95;background:#f4f8ff}
+  .mbtn:hover{background:#dce9ff}
+  .mbtn.on{background:#c9deff;color:#0d3d80;font-weight:bold}
+  .mbtn.left{left:0;width:48%;border-radius:44% 4px 0 0;border-right:2px solid #dbe5f5;border-bottom:2px solid #dbe5f5}
+  .mbtn.right{right:0;width:48%;border-radius:4px 44% 0 0;border-bottom:2px solid #dbe5f5}
+  .mbtn.mid{left:50%;transform:translateX(-50%);width:16px;height:44px;top:0;border-radius:0 0 8px 8px;background:#c9d5e8;border:1px solid #aab8cd;z-index:2;font-size:0}
+  .mbtn.mid:hover,.mbtn.mid.on{background:var(--blue)}
+  .mtip{min-width:220px;flex:1;background:#f0f6ff;border:1px dashed #a9bde0;border-radius:10px;padding:10px 14px;font-size:16px;min-height:80px}
+  .mtip b{display:block;margin-bottom:4px}
+
+  /* 打字模拟器 */
+  .simrow{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:10px 0}
+  .keycap{display:inline-flex;align-items:center;justify-content:center;min-width:112px;min-height:60px;padding:6px 12px;border:2px solid #a9bde0;border-bottom:6px solid #8ea6cc;border-radius:10px;background:linear-gradient(#fff,#eef4ff);font-size:16px;font-weight:bold;color:#0d3d80;cursor:pointer;user-select:none;text-align:center;line-height:1.25}
+  .keycap.on{border-bottom-width:2px;transform:translateY(4px);background:#dce9ff}
+  .keycap.small{min-width:64px;font-size:20px}
+  .kcap{font-size:13px;color:#5b6b85;text-align:center;margin-top:4px}
+  .ledbox{display:flex;align-items:center;gap:10px;background:#f0f5ff;border:1px dashed #a9bde0;border-radius:10px;padding:8px 13px;font-size:15px}
+  .led{width:15px;height:15px;border-radius:50%;background:#c9d3e2;border:2px solid #aab8cd;display:inline-block;flex:none}
+  .led.on{background:#ff7a3d;box-shadow:0 0 10px 3px rgba(255,122,61,.7);border-color:#e2622a}
+  .tray{display:inline-flex;align-items:center;gap:10px;background:#e7ecf4;border:1px solid #c3d0e2;border-radius:8px;padding:7px 13px}
+  .tray .lab{font-size:13px;color:#6b7b95}
+  .imebtn{min-width:40px;height:34px;border:2px solid #9bb2d8;border-radius:6px;background:#fff;font-size:18px;font-weight:bold;color:#0d3d80;cursor:pointer;font-family:inherit}
+  .imebtn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .simscreen{min-height:74px;background:#0f2038;border:3px solid #2b4a72;border-radius:10px;color:#8dffc1;font-family:Consolas,Monaco,"Courier New",monospace;font-size:36px;letter-spacing:8px;padding:10px 16px;word-break:break-all}
+  .simscreen:empty:before{content:"（点一点 A 键）";font-size:15px;letter-spacing:0;color:#5d7ba3;font-family:"Microsoft YaHei",sans-serif}
+  .simtip{background:#fff8e6;border-left:5px solid #f0a500;border-radius:6px;padding:8px 12px;font-size:15px;margin-top:8px;min-height:44px}
+
+  /* 测试题 */
+  .qbox{font-size:20px;font-weight:bold;margin:6px 0 14px}
+  .qopts{display:grid;gap:10px}
+  .qopt{text-align:left;padding:12px 16px;border:2px solid var(--line);border-radius:10px;background:#fff;font-size:17px;cursor:pointer;font-family:inherit;color:#22314a}
+  .qopt:hover{border-color:var(--blue)}.qopt.on{background:#eaf1ff;border-color:var(--blue);color:#0d3d80;font-weight:bold}
+  .qno{font-size:15px;color:#5b6b85}
+
+  /* 提交 */
+  .step{margin-bottom:18px}.step .label{font-size:18px;font-weight:bold;margin-bottom:8px}
+  .opts{display:flex;flex-wrap:wrap;gap:9px}
+  .opt{min-width:88px;padding:10px 16px;border:2px solid var(--line);border-radius:10px;background:#fff;font-size:17px;cursor:pointer;font-family:inherit;color:#22314a}
+  .opt:hover{border-color:var(--blue)}.opt.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+  input[type=text]{font-size:21px;padding:9px 13px;border:2px solid #a9bde0;border-radius:10px;width:100%;max-width:340px;font-family:inherit}
+  .hint{font-size:15px;color:#5b6b85}
+  .chk{display:flex;align-items:center;gap:9px;font-size:16px;margin:10px 0}.chk input{width:20px;height:20px}
+  .summary{background:#f0f6ff;border:2px dashed var(--blue);border-radius:12px;padding:14px 18px;font-size:19px;line-height:1.9}
+  .fold{border:1px solid var(--line);border-radius:10px;margin-top:10px;background:#fafcff}
+  .fold summary{cursor:pointer;padding:9px 13px;font-size:16px;color:var(--blue);font-weight:bold}
+  .fold .body{padding:0 15px 10px;font-size:15px}
+  #msg{font-size:16px;margin-top:10px;min-height:24px}.ok{color:var(--ok);font-weight:bold}.err{color:#c0392b;font-weight:bold}
+  .timer{display:inline-block;background:#eaf1ff;color:#0d3d80;border-radius:20px;padding:3px 13px;font-size:15px;font-weight:bold}
+
+  /* 排行榜 */
+  .tabs{display:flex;gap:8px;margin:6px 0 12px;flex-wrap:wrap}
+  .tab{padding:8px 16px;border:2px solid var(--line);border-radius:10px;background:#fff;font-size:16px;cursor:pointer;font-family:inherit;color:#405675}
+  .tab.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end;margin:14px 0 6px}
+  .pod{background:#f0f6ff;border:2px solid var(--line);border-radius:10px 10px 0 0;text-align:center;padding:10px 6px 8px;min-height:90px}
+  .pod .who{font-size:15px;font-weight:bold;word-break:break-all;line-height:1.35;margin-bottom:6px}
+  .pod .tm{font-size:14px;color:#5b6b85}
+  .pod .stand{background:linear-gradient(#dbe7fb,#c3d6f4);border:2px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;padding:8px 4px 0;margin-top:6px}
+  .medal{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;font-size:17px;font-weight:bold;color:#fff;border:3px solid rgba(255,255,255,.7);box-shadow:0 2px 5px rgba(0,0,0,.18);margin-bottom:4px}
+  .m1{background:var(--gold)}.m2{background:var(--silver)}.m3{background:var(--bronze)}
+  .pod.p1 .stand{height:74px;background:linear-gradient(#ffe9a8,#f5cf6a)}
+  .pod.p2 .stand{height:56px}.pod.p3 .stand{height:40px}
+  .pod.me{background:#fff8e6;border-color:#e8c46a;box-shadow:0 0 0 3px rgba(232,196,106,.35)}
+  .pod.me .who:after{content:"（我）";color:#c0392b;font-size:13px}
+  .ranklist{width:100%;border-collapse:collapse;font-size:16px;margin-top:6px}
+  .ranklist th{background:#f6f8fa;text-align:left;padding:7px 9px;font-size:14px;color:#57606a;border-bottom:1px solid var(--line)}
+  .ranklist td{padding:7px 9px;border-bottom:1px solid #eef1f4}
+  .ranklist tr.me{background:#fff8e6}
+  .mine{background:#e6f6ec;border:2px solid #b6e2c6;border-radius:12px;padding:12px 16px;font-size:17px;margin-bottom:10px}
+  .ranknote{background:#fff8e6;border-left:5px solid #f0a500;padding:6px 12px;border-radius:6px;margin:2px 0 10px;font-size:15px;color:#7a5a10}
+  .myrank{margin-top:10px;padding:10px 14px;border:2px dashed var(--line);border-radius:10px;background:#f7faff;font-size:16px}
+  .myrank.in{background:#fff8e6;border-color:#e8c46a}
+  .myrank b{color:var(--blue);font-size:18px}
+
+  /* 弹层 */
+  .mask{position:fixed;inset:0;background:rgba(15,32,56,.5);display:flex;align-items:center;justify-content:center;padding:18px;z-index:20}
+  .modal{background:#fff;border-radius:16px;padding:22px;max-width:460px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+  .modal h3{margin:0 0 10px;font-size:20px;color:var(--blue)}
+  .modal p{font-size:17px;margin:0 0 16px}
+  .modal .center{margin:0}
+  .modal .btn{margin:4px}
+  @media(max-width:560px){body{font-size:16px}.card{padding:13px}.wrap{padding:12px 10px 40px}.podium{grid-template-columns:1fr 1.1fr 1fr;gap:5px}.pod .who{font-size:13px}}
+</style>
+</head>
+<body data-page-node-id="GuJukmMSIdbfGB5uklwXg3">
+<div data-page-node-id="OyT0PLwdqPcmzn6XMU7doz" class="wrap">
+  <div data-page-node-id="bkCkEtJtiHC8gWzogTQlv4" class="top">
+    <h1 data-page-node-id="ieE0ULk4BkRY4cBxa7CQc8"><!--pnid:YlS07NN0BAk1HqHmIS3Zkk-->第一关 · 学会打字，交上你的名字</h1>
+    <div data-page-node-id="BVkB4LwNRjWAvw4F0rK0T2" class="steps" id="steps"></div>
+  </div>
+
+  <!--pnid:gKeSCL9ngbNH9uJeySRZ4U--><!-- ① 知识点学习 -->
+  <div data-page-node-id="b5o30GbOGPL4GSM28xxotl" class="hidden" id="stageLearn"></div>
+  <!--pnid:8uopBLVgGfgGeccDzf3OuR--><!-- ② 知识点测试 -->
+  <div data-page-node-id="MMasEb6M3HzROUO9J8OnDx" class="hidden" id="stageQuiz"></div>
+  <!--pnid:2OPqLMIDeFvqv5MIh2PM0v--><!-- ③ 进入提交前的提示 -->
+  <div data-page-node-id="h2cSzHKjc4FaxK5KNdo2Af" class="hidden" id="stageNotice"></div>
+  <!--pnid:OkzGHPJW3SRFBaNF4Ubpyp--><!-- ④ 提交界面 -->
+  <div data-page-node-id="ESaGAePEc5nLgBYJsuXEwf" class="hidden" id="stageSubmit"></div>
+  <!--pnid:Dhya2M0XIKZ5c6OQPsldFA--><!-- ⑤ 排行榜 -->
+  <div data-page-node-id="G9ER426Rdk3rUT6tPt3FLB" class="hidden" id="stageResult"></div>
+</div>
+
+<div data-page-node-id="NjmC0JIMw3gyS25l7iXXFu" id="modalHost"></div>
+
+<script data-page-node-id="WXFdGVx9Dd7m3VXu3s25Wz" data-pnid-children="QRGFBgL9dAcbMTmPZNRfIE">
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  /* 老浏览器兼容：不依赖 NodeList.prototype.forEach，直接按下标遍历 */
+  var eachNode = function(list, fn){
+    for(var i=0; i<list.length; i++) fn(list[i], i);
+  };
+
+  var esc = function(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); };
+  var fmt = function(ms){ var s = Math.max(0,ms)/1000; return s.toFixed(1) + ' 秒'; };
+  var show = function(stage){
+    ['Learn','Quiz','Notice','Submit','Result'].forEach(function(n){ $('stage'+n).classList.add('hidden'); });
+    $('stage'+stage).classList.remove('hidden');
+    window.scrollTo(0,0);
+  };
+  var modal = function(html){ $('modalHost').innerHTML = '<div class="mask"><div class="modal">'+html+'</div></div>'; };
+  var closeModal = function(){ $('modalHost').innerHTML = ''; };
+  var steps = function(cur){ $('steps').innerHTML = cur; };
+
+  /* ============ 知识点与检测题（题目可照此格式替换） ============ */
+  var KPS = [
+    {
+      title:'知识点 1 · 认识鼠标',
+      pages:[
+        '<div class="card"><h2><span class="n">1</span>认识鼠标</h2>'+
+          '<ul><li><b>左键</b>：单击选中、双击打开、按住拖动。平时用得最多。</li>'+
+          '<li><b>中键</b>（滚轮）：滚动页面，不常用。</li>'+
+          '<li><b>右键</b>：弹出一个小菜单，不常用；右键只是菜单功能。</li></ul>'+
+          '<div class="note"><b>按下去就松开，不要一直按住不放。</b><br>只有<b>拖拽文件</b>时，才需要一直按住左键不放；<b>单击、双击</b>点下去就要松手；<b>右键</b>只用来打开菜单，基本不用长按。</div>'+
+          '<div class="mouseArea"><div class="mouse">'+
+            '<button class="mbtn left" data-k="left">左键</button>'+
+            '<button class="mbtn mid" data-k="mid">中键</button>'+
+            '<button class="mbtn right" data-k="right">右键</button>'+
+          '</div><div class="mtip" id="mtip"><b>点一点上面的模拟鼠标</b>点哪个键，这里就告诉你它是干什么的。</div></div>'+
+        '</div>'
+      ],
+      quiz:[
+        {q:'想打开桌面上的一个图标，应该用鼠标左键怎么做？',o:['单击一下就好','双击','一直按住不放'],a:1},
+        {q:'要把一个文件拖到别的地方，左键要怎么用？',o:['点一下马上松手','一直按住不放，拖到地方再松手','用右键拖'],a:1},
+        {q:'鼠标右键主要是用来做什么的？',o:['滚动页面','双击打开','弹出一个菜单'],a:2}
+      ]
+    },
+    {
+      title:'知识点 2 · 认识键盘上两颗重要的键',
+      pages:[
+        '<div class="card"><h2><span class="n">2</span>认识键盘上两颗重要的键</h2>'+
+          '<ul><li><span class="key">Caps Lock</span> <b>大小写切换键</b>：管着你敲出来的是大写还是小写英文字母。</li>'+
+          '<li><span class="key">Backspace</span> <b>退格键</b>：输入错了，就按它把错字删掉，再重新打。</li></ul>'+
+          '<div class="note">退格键上可能写着英文字母 <span class="key">Backspace</span>，也可能画着一个<b>指向左边的箭头 ←</b>，看到这两种都认识它就行。</div>'+
+          '<div class="center" style="font-size:17px;color:#405675">打错字 → 按退格键删掉 → 重新打，不用慌。</div>'+
+        '</div>'
+      ],
+      quiz:[
+        {q:'输入时打错了一个字，要删掉它，应该按哪个键？',o:['Caps Lock 大小写切换键','退格键 Backspace','回车键'],a:1},
+        {q:'退格键上可能写着或画着什么？',o:['Backspace 或一个向左的箭头 ←','一个大写字母 A','一个「中」字'],a:0},
+        {q:'Caps Lock 这颗键是管什么的？',o:['删除文字','切换大写 / 小写','输入中文'],a:1}
+      ]
+    },
+    {
+      title:'知识点 3 · 怎样才能打出中文',
+      pages:[
+        '<div class="card"><h2><span class="n">3</span>看右下角，就知道能打出什么</h2>'+
+          '<ul><li>按一下 <span class="key">Caps Lock</span>，键盘<b>右上角的指示灯亮起</b>，说明大写锁定了。这时桌面右下角会出现大写字母 <span class="badge">A</span>，敲键盘<b>只能出大写英文字母</b>。</li>'+
+          '<li>再按一下 <span class="key">Caps Lock</span>，指示灯<b>熄灭</b>，桌面右下角会变成 <span class="badge">中</span> 或 <span class="badge">英</span>。</li>'+
+          '<li>出现 <span class="badge">中</span>：可以正常打拼音、出汉字。</li>'+
+          '<li>出现 <span class="badge">英</span>：只能打出小写英文字母。用<b>鼠标左键点一下那个「英」字</b>，把它切成「中」。</li></ul>'+
+          '<div class="note">看桌面右下角，就能判断现在可以输出什么。</div>'+
+        '</div>',
+        '<div class="card"><h2><span class="n">3</span>试一试：打字小模拟器</h2>'+
+          '<div class="hint">点 Caps Lock 切换指示灯，点「中 / 英」切换输入法，再点 A 键看会打出什么。</div>'+
+          '<div class="simrow"><div><div class="keycap" id="capsKey">Caps Lock<br><span style="font-size:12px;font-weight:normal">大小写切换键</span></div><div class="kcap">点一下切换指示灯</div></div>'+
+          '<div class="ledbox"><span class="led" id="led"></span><span id="ledText"></span></div>'+
+          '<div><div class="keycap small" id="aKey">A</div><div class="kcap">点一下 A 键</div></div></div>'+
+          '<div class="simrow"><span class="hint">桌面右下角：</span><span class="tray"><span class="lab">输入法状态</span><span id="trayBody"></span></span></div>'+
+          '<div class="simscreen" id="simscreen"></div>'+
+          '<div class="simtip" id="simtip">先点一下 A 键试试。</div>'+
+        '</div>'
+      ],
+      quiz:[
+        {q:'键盘指示灯亮、右下角出现大写 A，这时敲键盘会打出什么？',o:['中文汉字','大写英文字母','小写英文字母'],a:1},
+        {q:'指示灯熄灭后，右下角是「英」，想打中文怎么办？',o:['用鼠标左键点一下「英」，切成「中」','再按一次 Caps Lock 把灯点亮','按退格键'],a:0},
+        {q:'在「中」状态下敲拼音，会直接出现什么？',o:['大写字母 A','小写英文字母 a','汉字'],a:2}
+      ]
+    },
+    {
+      title:'知识点 4 · 打出自己的名字',
+      pages:[
+        '<div class="card"><h2><span class="n">4</span>把名字打出来</h2>'+
+          '<ul><li>先按前面学的：让指示灯<b>熄灭</b>，右下角是 <span class="badge">中</span>，就可以打名字的拼音了。</li>'+
+          '<li>打完拼音，如果<b>第一行候选字里没有你要的字</b>：点输入法候选框旁边的 <b>三角符号 ▼</b> 往下翻页，或者按键盘上的 <span class="key">↓</span> 向下键接着找。</li>'+
+          '<li>打错了就按 <span class="key">Backspace</span> 退格键删掉重打。</li></ul>'+
+          '<div class="note">等会儿输入名字时，如果不会打或遇到困难，可以点输入框下面的「提示」看教程（<b>可以看，也可以不看</b>）。</div>'+
+        '</div>'
+      ],
+      quiz:[
+        {q:'打完拼音，第一行候选字里没有你要的字，怎么办？',o:['按 Caps Lock','点三角符号 ▼ 翻页，或按键盘 ↓ 向下键找','关掉网页重新来'],a:1},
+        {q:'输入名字时遇到困难，可以在输入界面怎么做？',o:['只能举手等老师','点「提示」看打字教程，也可以不看','直接空着不写'],a:1},
+        {q:'想打中文名字，键盘指示灯正亮着，该怎么办？',o:['再按一下 Caps Lock 让灯熄灭','一直按着 Caps Lock','按鼠标右键'],a:0}
+      ]
+    }
+  ];
+
+  var S = {
+    kp:0, page:0, stage:'learn',
+    qIdx:0, answers:[],
+    quiz:{},          /* 每个知识点的作答统计：{ rounds: 测了几轮, wrong: 累计答错题数 } */
+    grade:'', cls:'', sameName:false,
+    submitT0:0, myId:'', myMs:0, myGrade:'', myCls:'', myName:'', myBirth:'',
+    tab:'all', sim:{capsOn:true, ime:'en'}
+  };
+
+  /* 取（或初始化）某个知识点的作答统计 */
+  function stat(kp){
+    if(!S.quiz[kp]) S.quiz[kp] = { rounds:0, wrong:0 };
+    return S.quiz[kp];
+  }
+
+  /* ============ ① 学习 ============ */
+  function renderLearn(){
+    steps('学习 <b>' + (S.kp+1) + '/' + KPS.length + '</b> · 第 ' + (S.page+1) + '/' + KPS[S.kp].pages.length + ' 页');
+    var k = KPS[S.kp];
+    var last = S.page === k.pages.length - 1;
+    $('stageLearn').innerHTML =
+      '<div class="card" style="padding:10px 16px"><h2 style="margin:0;font-size:19px">'+esc(k.title)+'</h2></div>'+
+      k.pages[S.page]+
+      '<div class="foot">'+
+        '<button class="btn gray" id="prevPage">'+(S.page>0?'上一页':'看看本知识点开头')+'</button>'+
+        '<span class="pageno">第 '+(S.page+1)+' / '+k.pages.length+' 页</span>'+
+        (last
+          ? '<button class="btn" id="nextPage">已学习完 →</button>'
+          : '<button class="btn" id="nextPage">下一页 →</button>')+
+      '</div>';
+    show('Learn');
+    bindSim();
+    bindMouse();
+    $('nextPage').onclick = function(){
+      if(last){ confirmLearn(); } else { S.page++; renderLearn(); }
+    };
+    $('prevPage').onclick = function(){ S.page = Math.max(0, S.page - 1); renderLearn(); };
+  }
+  function confirmLearn(){
+    modal('<h3>准备好了吗？</h3><p>你是否已经学习完「'+esc(KPS[S.kp].title)+'」，可以进行测试？</p>'+
+      '<div class="center"><button class="btn" id="mYes">已学习完，开始测试</button>'+
+      '<button class="btn ghost" id="mNo">再学一遍</button></div>');
+    $('mYes').onclick = function(){ closeModal(); stat(S.kp).rounds++; S.qIdx=0; S.answers=[]; renderQuiz(); };
+    $('mNo').onclick = function(){ closeModal(); S.page=0; renderLearn(); };
+  }
+
+  /* 模拟鼠标 */
+  function bindMouse(){
+    var tip = $('mtip'); if(!tip) return;
+    var info = {
+      left:'<b>左键</b>单击选中、双击打开、按住拖动；平时用得最多。单击 / 双击点下去就松手，只有拖文件才一直按住。',
+      mid:'<b>中键（滚轮）</b>滚动页面用的，平时不常用。',
+      right:'<b>右键</b>用来弹出一个小菜单，不常用，也不必一直按着。'
+    };
+    eachNode(document.querySelectorAll('.mbtn'), function(b){
+      b.onclick = function(){
+        eachNode(document.querySelectorAll('.mbtn'), function(x){ x.classList.remove('on'); });
+        b.classList.add('on');
+        tip.innerHTML = info[b.dataset.k];
+      };
+    });
+  }
+
+  /* 打字模拟器（中文状态直接出汉字） */
+  function bindSim(){
+    if(!$('capsKey')) return;
+    function render(){
+      $('capsKey').classList.toggle('on', S.sim.capsOn);
+      $('led').classList.toggle('on', S.sim.capsOn);
+      $('ledText').textContent = S.sim.capsOn ? '指示灯亮：大写锁定' : '指示灯灭：大写已解除';
+      if(S.sim.capsOn){
+        $('trayBody').innerHTML = '<span class="badge" style="font-size:17px;background:#fff4e8;border-color:#e2a06a;color:#b45309">A</span>';
+      }else{
+        $('trayBody').innerHTML =
+          '<button class="imebtn'+(S.sim.ime==='zh'?' on':'')+'" data-ime="zh">中</button>'+
+          '<button class="imebtn'+(S.sim.ime==='en'?' on':'')+'" data-ime="en">英</button>';
+        eachNode($('trayBody').querySelectorAll('.imebtn'), function(b){
+          b.onclick = function(){
+            S.sim.ime = b.dataset.ime; render();
+            $('simtip').textContent = S.sim.ime==='zh'
+              ? '已经切成「中」，现在敲 A 键就能直接打出汉字啦。'
+              : '现在是「英」，只能打出英文小写字母。想打中文，用鼠标左键点一下「中」。';
+          };
+        });
+      }
+    }
+    $('capsKey').onclick = function(){
+      S.sim.capsOn = !S.sim.capsOn;
+      if(!S.sim.capsOn) S.sim.ime = 'en';
+      render();
+      $('simtip').textContent = S.sim.capsOn
+        ? '指示灯亮了！右下角出现 A，这时敲键盘只能出大写字母。想打中文，再按一下 Caps Lock 把灯熄灭。'
+        : '指示灯熄灭了。看看右下角，现在是「中」还是「英」？点一下就能切换。';
+    };
+    $('aKey').onclick = function(){
+      var ch, msg;
+      if(S.sim.capsOn){ ch='A'; msg='你敲出的是大写字母 A —— 因为大写还锁着。想打中文名字，要先把指示灯熄灭。'; }
+      else if(S.sim.ime==='zh'){ ch='啊'; msg='现在是「中」：敲拼音 a，输入法直接给出了汉字「啊」—— 这就是打出中文。'; }
+      else { ch='a'; msg='现在是「英」：敲出来的是英文小写字母 a，不是中文。用鼠标左键点一下「中」再打。'; }
+      var sc = $('simscreen');
+      if(sc.textContent.length > 12) sc.textContent = '';
+      sc.textContent += ch;
+      $('simtip').textContent = msg;
+    };
+    render();
+  }
+
+  /* ============ ② 测试 ============ */
+  function renderQuiz(){
+    var k = KPS[S.kp], q = k.quiz[S.qIdx];
+    steps('知识点 <b>'+(S.kp+1)+'/'+KPS.length+'</b> · 检测 <b>'+(S.qIdx+1)+'/'+k.quiz.length+'</b>');
+    var opts = q.o.map(function(o,i){ return '<button class="qopt" data-i="'+i+'">'+String.fromCharCode(65+i)+'. '+esc(o)+'</button>'; }).join('');
+    $('stageQuiz').innerHTML =
+      '<div class="card"><div class="qno">'+esc(k.title)+' · 第 '+(S.qIdx+1)+' 题 / 共 '+k.quiz.length+' 题</div>'+
+      '<div class="qbox">'+esc(q.q)+'</div><div class="qopts">'+opts+'</div>'+
+      '<div class="center"><button class="btn" id="qSubmit" disabled>提交本题答案</button></div></div>';
+    show('Quiz');
+    var pick = -1;
+    eachNode($('stageQuiz').querySelectorAll('.qopt'), function(b){
+      b.onclick = function(){
+        eachNode($('stageQuiz').querySelectorAll('.qopt'), function(x){ x.classList.remove('on'); });
+        b.classList.add('on'); pick = parseInt(b.dataset.i,10); $('qSubmit').disabled=false;
+      };
+    });
+    $('qSubmit').onclick = function(){
+      if(pick < 0) return;
+      S.answers.push(pick);
+      S.qIdx++;
+      if(S.qIdx < k.quiz.length){ renderQuiz(); } else { finishQuiz(); }
+    };
+  }
+  function finishQuiz(){
+    var wrongN = 0;
+    KPS[S.kp].quiz.forEach(function(q,i){ if(S.answers[i] !== q.a) wrongN++; });
+    if(wrongN > 0){
+      stat(S.kp).wrong += wrongN;
+      modal('<h3>测试不合格</h3><p>有 <b>'+wrongN+'</b> 道题没有答对，需要重新学习「'+esc(KPS[S.kp].title)+'」。学完再测一次吧。</p>'+
+        '<div class="center"><button class="btn" id="mBack">返回重新学习</button></div>');
+      $('mBack').onclick = function(){ closeModal(); S.page=0; S.qIdx=0; S.answers=[]; renderLearn(); };
+    }else{
+      modal('<h3>测试通过！</h3><p>「'+esc(KPS[S.kp].title)+'」全部答对了。</p>'+
+        '<div class="center"><button class="btn" id="mNext">'+(S.kp < KPS.length-1 ? '学习下一个知识点 →' : '全部学完，进入下一关 →')+'</button></div>');
+      $('mNext').onclick = function(){
+        closeModal();
+        if(S.kp < KPS.length-1){ S.kp++; S.page=0; S.qIdx=0; S.answers=[]; renderLearn(); }
+        else { renderNotice(); }
+      };
+    }
+  }
+
+  /* ============ ③ 进入提交前的提示 ============ */
+  function renderNotice(){
+    steps('全部知识点已通过');
+    $('stageNotice').innerHTML =
+      '<div class="card"><h2>接下来要开始计时了</h2>'+
+      '<ul><li>进入下一个界面之后，<b>你的所有操作将进行计时，并作为成绩</b>。</li>'+
+      '<li>你的成绩会<b>实时反馈在老师那里</b>，并有<b>实时记录</b>。</li>'+
+      '<li>计时从<b>进入提交界面那一刻</b>开始，到你<b>点提交</b>结束。</li></ul>'+
+      '<div class="note">准备好了再点下面的按钮。想拿好成绩，先想好自己要选的年级、班级，名字也要会打哦。</div>'+
+      '<div class="center"><button class="btn" id="goSubmit">知道了，进入提交界面 →</button></div></div>';
+    show('Notice');
+    $('goSubmit').onclick = function(){ renderSubmit(); };
+  }
+
+  /* 姓名必须用键盘自己打：拦住所有「不敲键盘就能弄进名字」的途径
+     —— Ctrl+V / 右键粘贴 / 手机长按粘贴（paste）、拖拽文字进来（drop） */
+  function blockPaste(e){
+    e.preventDefault();
+    var now = Date.now();
+    if(window.__pasteAt && now - window.__pasteAt < 400) return;   // 同一动作只弹一次
+    window.__pasteAt = now;
+    modal('<h3>请自己用键盘打出名字</h3>'+
+      '<p>这一关练的就是打字，所以不能复制粘贴。<br>'+
+      '一个拼音一个拼音地打出来吧 —— 不会打可以关掉这个提示，点名字框下面的'+
+      '「不会输入名字」看提示。</p>'+
+      '<div class="center"><button class="btn" id="mPasteOk">知道了，我自己打</button></div>');
+    $('mPasteOk').onclick = function(){ closeModal(); var n=$('name'); if(n) n.focus(); };
+  }
+
+  /* ============ ④ 提交界面 ============ */
+  function renderSubmit(){
+    S.submitT0 = Date.now();
+    steps('提交 · <b>计时中</b> <span class="timer" id="timerBox">已用 0.0 秒</span>');
+    $('stageSubmit').innerHTML =
+      '<div class="step"><div class="label">第 1 步　用鼠标点一下，选你的<b>年级</b></div>'+
+        '<div class="opts" id="gradeOpts"><button class="opt" data-v="四年级">四年级</button><button class="opt" data-v="五年级">五年级</button></div></div>'+
+      '<div class="step hidden" id="classStep"><div class="label">第 2 步　用鼠标点一下，选你的<b>班级</b></div><div class="opts" id="classOpts"></div></div>'+
+      '<div class="step hidden" id="nameStep"><div class="label">第 3 步　在框里打出你的<b>名字</b></div>'+
+        '<input type="text" id="name" placeholder="在这里输入名字" autocomplete="off">'+
+        '<details class="fold"><summary>不会输入名字？点这里看打字提示（可以看，也可以不看）</summary>'+
+        '<div class="body"><ul>'+
+        '<li>只能打出大写字母 → 按一下 <span class="key">Caps Lock</span>，让指示灯熄灭。</li>'+
+        '<li>右下角是 <span class="badge">英</span> → 用鼠标左键点它，变成 <span class="badge">中</span> 才能打拼音。</li>'+
+        '<li>右下角是 <span class="badge">A</span> → 说明大写还锁着，再按一次 <span class="key">Caps Lock</span>。</li>'+
+        '<li>候选字第一页没有 → 点 <b>▼</b> 翻页，或按 <span class="key">↓</span> 向下键找。</li>'+
+        '<li>打错了 → 按 <span class="key">Backspace</span> 退格键删掉重打。</li>'+
+        '</ul></div></details>'+
+        '<label class="chk"><input type="checkbox" id="sameName"> 班里有和我同名的同学</label>'+
+        '<div class="hidden" id="birthBox"><div class="hint">请在名字后面加上你的<b>生日</b>用来区分，4 位数字，例如 10 月 1 日生写 <b>1001</b>。以后每次都要带上。</div>'+
+        '<input type="text" id="birth" placeholder="例如 1001" maxlength="4" inputmode="numeric"></div>'+
+      '</div>'+
+      '<div class="center hidden" id="toConfirmBox"><button class="btn ghost" id="toConfirm">下一步：核对一下 →</button></div>'+
+      '<div class="step hidden" id="confirmStep"><div class="label">第 4 步　核对一下，然后交给老师</div>'+
+        '<div class="summary" id="summary"></div>'+
+        '<div class="center"><button class="btn" id="submit">确认提交</button> <button class="btn ghost" id="back">返回修改</button></div>'+
+        '<div id="msg"></div></div>';
+    show('Submit');
+    clearInterval(window.__timer);
+    window.__timer = setInterval(function(){
+      var t = $('timerBox'); if(!t){ clearInterval(window.__timer); return; }
+      t.textContent = '已用 ' + ((Date.now()-S.submitT0)/1000).toFixed(1) + ' 秒';
+    },100);
+
+    /* 选年级/班级拆成函数，既给点击用，也给「再次测试」自动回填用 */
+    function pickGrade(v){
+      var hit = false;
+      eachNode($('gradeOpts').querySelectorAll('.opt'), function(x){
+        var on = (x.dataset.v === v); if(on) hit = true;
+        x.classList.toggle('on', on);
+      });
+      if(!hit) return false;
+      S.grade = v;
+      var n = v==='四年级' ? 6 : 8, h='';
+      for(var i=1;i<=n;i++) h += '<button class="opt" data-v="'+i+'">'+i+' 班</button>';
+      $('classOpts').innerHTML = h;
+      $('classStep').classList.remove('hidden');
+      $('nameStep').classList.add('hidden'); $('toConfirmBox').classList.add('hidden'); $('confirmStep').classList.add('hidden');
+      S.cls='';
+      eachNode($('classOpts').querySelectorAll('.opt'), function(cb){
+        cb.onclick = function(){ pickClass(cb.dataset.v); };
+      });
+      return true;
+    }
+    function pickClass(v){
+      var hit = false;
+      eachNode($('classOpts').querySelectorAll('.opt'), function(x){
+        var on = (x.dataset.v === v); if(on) hit = true;
+        x.classList.toggle('on', on);
+      });
+      if(!hit) return false;
+      S.cls = v;
+      $('nameStep').classList.remove('hidden'); $('toConfirmBox').classList.remove('hidden');
+      $('confirmStep').classList.add('hidden');
+      return true;
+    }
+    eachNode($('gradeOpts').querySelectorAll('.opt'), function(gb){
+      gb.onclick = function(){ pickGrade(gb.dataset.v); };
+    });
+    $('sameName').onchange = function(){ S.sameName=this.checked; $('birthBox').classList.toggle('hidden', !this.checked); };
+    /* 姓名框禁止粘贴 / 拖拽，弹出提示让学生自己用键盘打 */
+    $('name').addEventListener('paste', blockPaste);
+    $('name').addEventListener('dragover', function(e){ e.preventDefault(); });  // 让 drop 事件一定能触发
+    $('name').addEventListener('drop', blockPaste);
+    $('toConfirm').onclick = function(){
+      if(!S.grade||!S.cls){ alert('请先选好年级和班级'); return; }
+      var name = $('name').value.trim();
+      if(!name){ alert('请先输入名字'); return; }
+      var birth = $('birth').value.trim();
+      if(S.sameName && !/^\d{4}$/.test(birth)){ alert('生日要写 4 位数字，例如 10 月 1 日写 1001'); return; }
+      $('summary').innerHTML = '年级：<b>'+esc(S.grade)+'</b><br>班级：<b>'+esc(S.cls)+' 班</b><br>名字：<b>'+esc(name)+(S.sameName?' '+esc(birth):'')+'</b>';
+      $('confirmStep').classList.remove('hidden');
+      $('confirmStep').scrollIntoView();
+    };
+    $('back').onclick = function(){ $('confirmStep').classList.add('hidden'); $('name').focus(); };
+    $('submit').onclick = doSubmit;
+
+    /* 「再次测试」回到这里时，把上一轮填过的信息原样带出来：
+       年级、班级、名字、同名勾选、生日都恢复。这样同名学生不会因为
+       勾选被重置、生日空着而被服务端拦一次（提示"请补 4 位生日"）。
+       第一次提交时这些值都是空的，下面的分支不会执行。 */
+    if(S.myGrade && S.myCls && S.myName && pickGrade(S.myGrade) && pickClass(S.myCls)){
+      $('name').value = S.myName;
+      if(S.myBirth){
+        S.sameName = true;
+        $('sameName').checked = true;
+        $('birth').value = S.myBirth;
+        $('birthBox').classList.remove('hidden');
+        $('summary').innerHTML = '年级：<b>'+esc(S.myGrade)+'</b><br>班级：<b>'+esc(S.myCls)+' 班</b><br>'+
+          '名字：<b>'+esc(S.myName)+' '+esc(S.myBirth)+'</b>';
+      }else{
+        S.sameName = false;
+        $('sameName').checked = false;
+        $('birthBox').classList.add('hidden');
+      }
+      $('msg').className='';
+      $('msg').textContent = '已经帮你把上次填的年级、班级、名字带出来了，核对一下直接提交就行。';
+    }
+  }
+
+  function doSubmit(){
+    var name = $('name').value.trim();
+    var birth = S.sameName ? $('birth').value.trim() : '';
+    if(!S.grade||!S.cls||!name){ alert('信息还没填完整'); return; }
+    if(S.sameName && !/^\d{4}$/.test(birth)){ alert('生日要写 4 位数字，例如 1001'); return; }
+    var qs = 'action=check&grade='+encodeURIComponent(S.grade)+'&cls='+encodeURIComponent(S.cls)+
+             '&name='+encodeURIComponent(name)+'&birth='+encodeURIComponent(birth);
+    $('msg').className=''; $('msg').textContent='正在核对…';
+    fetch('receive.php?'+qs).then(function(r){return r.json();}).then(function(j){
+      if(j.ok && j.exists){ sendSubmit(name,birth); }
+      else { askNewName(name,birth); }
+    }).catch(function(){ askNewName(name,birth); });
+  }
+  function askNewName(name,birth){
+    modal('<h3>请确认一下名字</h3><p>你的名字之前没有输入过，你是否是第一次输入呢？<br>如果不是，请检查你的名字是否正确。</p>'+
+      '<div class="center"><button class="btn" id="mFirst">是，第一次输入，继续提交</button>'+
+      '<button class="btn ghost" id="mFix">返回检查名字</button></div>');
+    $('mFirst').onclick = function(){ closeModal(); sendSubmit(name,birth); };
+    $('mFix').onclick = function(){ closeModal(); $('name').focus(); };
+  }
+  function sendSubmit(name,birth){
+    var payload = {
+      activity:'lesson1', grade:S.grade, cls:S.cls, name:name,
+      sameName:S.sameName, birth:birth,
+      elapsedMs: Date.now()-S.submitT0,
+      /* 只上报本轮真正做过的检测（rounds>0）；重测时这里会是空数组，
+         服务端据此跳过，不会改动已记录的知识点统计 */
+      quiz: KPS.map(function(k,i){
+        var st = S.quiz[i] || { rounds:0, wrong:0 };
+        return { kp:i, title:k.title, rounds:st.rounds, wrong:st.wrong, qs:k.quiz.length };
+      }).filter(function(q){ return q.rounds > 0; })
+    };
+    $('msg').className=''; $('msg').textContent='正在交给老师…';
+    fetch('receive.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){return r.json();})
+      .then(function(j){
+        if(!j.ok) throw new Error(j.msg||'提交失败');
+        clearInterval(window.__timer);
+        S.myId=j.studentId; S.myMs=j.elapsedMs;
+        S.myGrade=S.grade; S.myCls=S.cls; S.myName=name; S.myBirth=birth;
+        renderResult();
+      })
+      .catch(function(e){
+        $('msg').className='err';
+        $('msg').textContent='提交没成功：'+e.message+'。请点「确认提交」再试一次。';
+      });
+  }
+
+  /* ============ ⑤ 排行榜 ============ */
+  var TOP_N = 10;      /* 全校榜 / 班级榜都只展示前 10 名，改这里即可 */
+  var TOP_CN = '十';    /* 提示语里的中文数字，跟 TOP_N 一起改 */
+
+  function renderResult(){
+    steps('已提交 · <b>排行榜</b>');
+    $('stageResult').innerHTML =
+      '<div class="mine">你这次在提交界面用了 <b>'+fmt(S.myMs)+'</b>。<span id="myBest"></span>'+
+        '<div class="hint" style="margin-top:4px">当前排名截止到现在为止；想看之后自己的排名，需要点一下「刷新排行榜」。</div></div>'+
+      '<div class="card"><div class="foot" style="margin-bottom:8px">'+
+        '<div class="tabs" style="margin:0"><button class="tab on" data-t="all">全校学生榜</button>'+
+        '<button class="tab" data-t="class">当前班级榜</button></div>'+
+        '<button class="btn ghost" id="refresh">刷新排行榜</button></div>'+
+        '<div id="rankBody"><div class="hint">正在读取排行榜…</div></div></div>'+
+      '<div class="center">'+
+        '<button class="btn" id="again">再次测试</button> '+
+        '<button class="btn gray" id="summaryBtn">本节课知识点总结</button></div>';
+    show('Result');
+    eachNode($('stageResult').querySelectorAll('.tab'), function(b){
+      b.onclick = function(){
+        S.tab=b.dataset.t;
+        eachNode($('stageResult').querySelectorAll('.tab'), function(x){x.classList.remove('on');});
+        b.classList.add('on'); loadRank();
+      };
+    });
+    $('refresh').onclick = loadRank;
+    $('again').onclick = function(){
+      /* 「再次测试」只回到提交界面，没有重新做检测，
+         所以必须清空上一轮的检测统计，避免重复上报、把答错次数越堆越高 */
+      S.quiz = {};
+      /* 年级/班级/名字/生日不在这里清空 —— renderSubmit 会用 S.myGrade 等
+         把上次填的信息自动回填，同名学生就不用重新勾选、重填生日 */
+      S.grade=''; S.cls='';
+      renderSubmit();  // 只回提交界面，不回学习界面，计时重新开始
+    };
+    $('summaryBtn').onclick = showSummary;
+    loadRank();
+  }
+
+  function loadRank(){
+    var box=$('rankBody'); if(!box) return;
+    box.innerHTML='<div class="hint">正在刷新…</div>';
+    fetch('receive.php?action=board&activity=lesson1').then(function(r){return r.json();}).then(function(j){
+      if(!j.ok) throw new Error('读取失败');
+      var all = j.list || [];
+      var mine = all.filter(function(x){ return x.id===S.myId; })[0];
+      var mb=$('myBest');
+      if(mb) mb.innerHTML = mine ? '　你的最好成绩：<b>'+fmt(mine.bestMs)+'</b>（共提交 '+mine.attempts+' 次）。' : '';
+      var list = all;
+      if(S.tab==='class') list = list.filter(function(x){ return x.grade===S.myGrade && x.cls===S.myCls; });
+      list.sort(function(a,b){ return (a.bestMs==null?1e15:a.bestMs)-(b.bestMs==null?1e15:b.bestMs); });
+      // 先在完整榜单里算出「我」的名次，再截断到前 15 名
+      var myIdx = -1;
+      for(var i=0;i<list.length;i++){ if(list[i].id===S.myId){ myIdx=i; break; } }
+      var myInfo = myIdx<0 ? null : { rank:myIdx+1, total:list.length, row:list[myIdx] };
+      list = list.slice(0, TOP_N);   // 两个榜都只展示前 TOP_N 名
+      drawRank(list, myInfo);
+    }).catch(function(e){ box.innerHTML='<div class="err">排行榜暂时读不出来：'+esc(e.message)+'，请点刷新重试。</div>'; });
+  }
+  function who(x){
+    return esc(x.grade)+' '+esc(x.cls)+'班 '+esc(x.name)+(x.birth?' '+esc(x.birth):'');
+  }
+  function drawRank(list, myInfo){
+    var box=$('rankBody'); if(!box) return;
+    if(!list.length){ box.innerHTML='<div class="hint">这个榜还没有人提交，你就是第一个！</div>'; return; }
+    var note = '<div class="ranknote">本榜只显示前'+TOP_CN+'名</div>';
+    var top = list.slice(0,3), rest = list.slice(3);
+    var order = [1,0,2];  // 显示顺序：亚军、冠军、季军
+    var pod = '<div class="podium">';
+    order.forEach(function(idx){
+      var x=top[idx]; if(!x) { pod += '<div class="pod"></div>'; return; }
+      var rank = idx+1;
+      pod += '<div class="pod p'+rank+(x.id===S.myId?' me':'')+'"><div class="who">'+who(x)+'</div>'+
+        '<div class="tm">'+fmt(x.bestMs)+'</div>'+
+        '<div class="stand"><span class="medal m'+rank+'">'+rank+'</span></div></div>';
+    });
+    pod += '</div>';
+    var rows = '';
+    rest.forEach(function(x,i){
+      rows += '<tr'+(x.id===S.myId?' class="me"':'')+'><td>'+(i+4)+'</td><td>'+who(x)+'</td><td>'+fmt(x.bestMs)+'</td><td>'+x.attempts+'</td></tr>';
+    });
+    var tbl = rest.length
+      ? '<table class="ranklist"><thead><tr><th>名次</th><th>年级班级 · 姓名 · 生日</th><th>最好用时</th><th>提交次数</th></tr></thead><tbody>'+rows+'</tbody></table>'
+      : '<div class="hint" style="margin-top:8px">第 4 名及以后：暂时还没有更多同学。</div>';
+    var mineLine = '';
+    if(myInfo){
+      var inTop = myInfo.rank <= TOP_N;
+      mineLine = '<div class="myrank'+(inTop?' in':'')+'">我的名次：<b>第 '+myInfo.rank+' 名</b> / 共 '+myInfo.total+' 人'+
+        '　最好用时 '+fmt(myInfo.row.bestMs)+'　提交 '+myInfo.row.attempts+' 次'+
+        (inTop ? '<span class="hint">　已在上方榜单中用底色标出</span>'
+               : '<span class="hint">　未进入前 '+TOP_N+' 名，上方榜单不显示</span>')+'</div>';
+    }
+    box.innerHTML = note + pod + tbl + mineLine;
+  }
+  function showSummary(){
+    var items = KPS.map(function(k,i){
+      return '<li><b>'+esc(k.title)+'</b></li>';
+    }).join('');
+    modal('<h3>本节课知识点总结</h3>'+
+      '<ul style="font-size:16px;padding-left:20px">'+
+      '<li><b>认识鼠标</b>：左键单击/双击/拖动，中键滚轮，右键菜单；点下就松手，只有拖文件才一直按住。</li>'+
+      '<li><b>认识键盘</b>：Caps Lock 管大小写；退格键 Backspace（或 ← 箭头）用来删错字。</li>'+
+      '<li><b>打出中文</b>：指示灯亮→右下角 A→只出大写；熄灯后看右下角「中/英」，点「英」切成「中」。</li>'+
+      '<li><b>打出名字</b>：打完拼音没有要的字，点 ▼ 翻页或按 ↓ 找；打错按退格键删掉重打。</li>'+
+      '</ul><div class="center"><button class="btn" id="mClose">知道了</button></div>');
+    $('mClose').onclick = closeModal;
+  }
+
+  renderLearn();
+})();
+</script>
+</body>
+</html>

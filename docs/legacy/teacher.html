@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html data-page-node-id="bUt8o1K1nqb8KOD4fHPCHd" lang="zh-CN">
+<head data-page-node-id="yJIaMUFc91LlXkYtl2jZcK">
+<script>
+/* OLD_BROWSER_COMPAT · BUILD_20261109C —— 老浏览器兼容 + 故障可见化
+   用 Ctrl+U 查看网页源代码搜 BUILD_20261109C，可确认服务器上是最新版。 */
+(function(){
+  /* ① 出错可见化：机房不便按 F12，任何脚本错误直接显示在页面最上方 */
+  var shown = false;
+  window.__classroomError = function(text){
+    if (shown) return; shown = true;
+    function put(){
+      if (!document.body || !document.createElement) { setTimeout(put, 100); return; }
+      var d = document.createElement('div');
+      d.setAttribute('style', 'position:relative;z-index:100000;padding:10px 14px;' +
+        'background:#fdecea;color:#a12c22;border-bottom:2px solid #e0483d;' +
+        'font:14px/1.7 "Microsoft YaHei",sans-serif;word-break:break-all');
+      d.appendChild(document.createTextNode('【页面脚本出错】' + text + '　请把这行字告诉老师'));
+      document.body.insertBefore(d, document.body.firstChild);
+    }
+    put();
+  };
+  window.onerror = function(msg, url, line){
+    window.__classroomError(msg + '（第 ' + line + ' 行）');
+    return false;
+  };
+})();
+(function(){
+  'use strict';
+  /* ② 缺失的原生 API 打底 */
+  try {
+    if (window.NodeList && !NodeList.prototype.forEach && Array.prototype.forEach) {
+      NodeList.prototype.forEach = Array.prototype.forEach;
+    }
+  } catch (e) {}
+  try {
+    if (window.HTMLCollection && !HTMLCollection.prototype.forEach && Array.prototype.forEach) {
+      HTMLCollection.prototype.forEach = Array.prototype.forEach;
+    }
+  } catch (e) {}
+  if (typeof window.fetch === 'function') return;
+  if (!window.Promise || !window.XMLHttpRequest) return;
+  window.fetch = function(url, opt){
+    opt = opt || {};
+    return new Promise(function(resolve, reject){
+      var xhr = new XMLHttpRequest();
+      try { xhr.open(opt.method || 'GET', url, true); } catch(e){ reject(e); return; }
+      if (opt.headers) {
+        for (var k in opt.headers) {
+          if (Object.prototype.hasOwnProperty.call(opt.headers, k)) {
+            try { xhr.setRequestHeader(k, opt.headers[k]); } catch(e){}
+          }
+        }
+      }
+      xhr.onreadystatechange = function(){
+        if (xhr.readyState !== 4) return;
+        var text = xhr.responseText;
+        resolve({
+          ok: (xhr.status >= 200 && xhr.status < 300),
+          status: xhr.status,
+          json: function(){
+            return Promise.resolve().then(function(){
+              try { return JSON.parse(text); } catch(e){ return null; }
+            });
+          }
+        });
+      };
+      xhr.onerror = function(){ reject(new TypeError('网络请求失败')); };
+      try { xhr.send(opt.body || null); } catch(e){ reject(e); }
+    });
+  };
+})();
+/* ③ 内核检测：360 切到「兼容模式」用 IE 内核，补不全，给出明确指引 */
+(function(){
+  function ready(fn){
+    if (document.addEventListener) { document.addEventListener('DOMContentLoaded', fn, false); }
+    else if (document.attachEvent) {
+      document.attachEvent('onreadystatechange', function(){ if (document.readyState === 'complete') fn(); });
+    } else { window.onload = fn; }
+  }
+  ready(function(){
+    var probe = document.createElement('div');
+    if (('classList' in probe) && ('dataset' in probe) && !document.documentMode) return;
+    window.__classroomError('当前是「兼容模式」（IE 内核），请点地址栏的闪电图标切到「极速模式」后刷新');
+  });
+})();
+/* ④ 启动自检：学习页按钮若没绑上事件，直接报出来，不再表现为「点了没反应」 */
+(function(){
+  function ready(fn){
+    if (document.addEventListener) { document.addEventListener('DOMContentLoaded', fn, false); }
+    else if (document.attachEvent) {
+      document.attachEvent('onreadystatechange', function(){ if (document.readyState === 'complete') fn(); });
+    } else { window.onload = fn; }
+  }
+  ready(function(){
+    setTimeout(function(){
+      if (!document.getElementById) return;
+      var btn = document.getElementById('nextPage');
+      if (btn && typeof btn.onclick !== 'function') {
+        window.__classroomError('「已学习完」按钮未能初始化（脚本中途出错）');
+      }
+    }, 300);
+  });
+})();
+</script>
+<script data-page-node-id="zJlZ9mOW4AKNZZFwy3J7oY" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="YtYfLwQmC9l7xVAhz19vyM" charset="UTF-8">
+<meta data-page-node-id="pxJtncCdkN1rDsQNmQsBk8" content="width=device-width, initial-scale=1" name="viewport">
+<title data-page-node-id="oJOKOq8ZGe5Dc7ejH3Kpph" data-pnid-children="SjE3K63QjSCgJOsYXwpXY0">教师看板 · 第一关</title>
+<style data-page-node-id="mOsKz9SJ1cmCszCYQGxZh7" data-pnid-children="IbhQ9EugVKM9Mt5kPnprew">
+  :root{ --blue:#1a56b0; --bg:#f5f8ff; --line:#d6e2f5; }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:var(--bg);color:#22314a;font-size:16px;line-height:1.6}
+  .wrap{max-width:1000px;margin:0 auto;padding:18px 16px 50px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  h1{font-size:22px;color:var(--blue);margin:0}
+  .live{background:#e6f6ec;color:#1a7f43;border-radius:20px;padding:3px 12px;font-size:14px;font-weight:bold}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .stat{background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 16px}
+  .stat .k{font-size:14px;color:#5b6b85}.stat .v{font-size:26px;font-weight:bold;color:var(--blue);margin-top:2px}
+  .bar{background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  select,button{font-family:inherit;font-size:15px;padding:8px 14px;border:2px solid var(--line);border-radius:9px;background:#fff;color:#22314a;cursor:pointer}
+  button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+  table{width:100%;border-collapse:collapse;background:#fff;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+  th{background:#f0f6ff;text-align:left;padding:10px 12px;font-size:14px;color:#405675;border-bottom:2px solid var(--line)}
+  td{padding:10px 12px;border-bottom:1px solid #eef1f4}
+  tr:last-child td{border-bottom:none}
+  tr.row{cursor:pointer}tr.row:hover{background:#f6faff}
+  .who{font-weight:bold}
+  .best{color:#1a7f43;font-weight:bold}
+  .detail{background:#fafcff}
+  .detail td{padding:8px 12px 12px 32px;font-size:14px;color:#405675}
+  .detail .rec{display:inline-block;background:#eaf1ff;border-radius:6px;padding:2px 9px;margin:3px 6px 0 0}
+  .hint{font-size:14px;color:#5b6b85}
+  .ok{color:#1a7f43}.err{color:#c0392b}
+  .hidden{display:none}
+  .sec2{font-size:16px;color:var(--blue);margin:20px 0 8px}
+  .kpbox{background:#fff;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+  .kprow{display:flex;gap:14px;align-items:center;padding:11px 14px;border-bottom:1px solid #eef1f4;font-size:15px;flex-wrap:wrap}
+  .kprow:last-child{border-bottom:none}
+  .kprow .kt{flex:1;min-width:190px;font-weight:bold}
+  .kprow .kn{color:#5b6b85;font-size:14px}
+  .kprow .kw{color:#c0392b;font-weight:bold}
+</style>
+</head>
+<body data-page-node-id="VAKjkLuBMeQ5kYzjQPkeH0">
+<div data-page-node-id="9jZin6GrgRnQy6yeffq216" class="wrap">
+  <div data-page-node-id="FkWPOk0tJqVMmM0QiWcxgL" class="top">
+    <h1 data-page-node-id="Oox0SCJJUvGO6o1pu8jwvf"><!--pnid:VKh9sRuIOxUjtZGybS0vPX-->教师看板 · 第一关</h1>
+    <div data-page-node-id="xkvHwgLd5X1mxlNsLGfJJx"><span data-page-node-id="QFLCwbq22DumCVsqg8h7K9" class="live" id="live"><!--pnid:V7s85Cd0gILnz3hdgVjq0D-->● 实时</span> <span data-page-node-id="Zt8RFNmfUhRb7VkZDul9wK" class="hint" id="updated"></span></div>
+  </div>
+
+  <div data-page-node-id="yq3dr09BZe68Vd0KG9PjfK" class="stats">
+    <div data-page-node-id="ZReKTa0cYgDMwcNjqLliKJ" class="stat"><div data-page-node-id="oaU9sQJnTETAGHuir17DQR" class="k"><!--pnid:DDXvRdyyU1JwbFuno1UfoC-->已提交学生</div><div data-page-node-id="ETlAFxMhWdtZrfnxiEJr8G" class="v" id="s1"><!--pnid:Djoj7YwLQMQdeDQTS0Iks4-->0</div></div>
+    <div data-page-node-id="HYpeuNERFWadXtGySbP4NG" class="stat"><div data-page-node-id="LZldyvbLfAQgxcHdWdeM78" class="k"><!--pnid:FPtzXC1sTo29BvVFSWiY6Y-->最快用时</div><div data-page-node-id="OgPEXMNiraJwibTJZHnjfc" class="v" id="s2"><!--pnid:NPDUG0FyXPRMnOTaq0MMDv-->—</div></div>
+    <div data-page-node-id="9nKekWi0CameQHN82Mxyt0" class="stat"><div data-page-node-id="6KdKVCX6N7clXM2roTxgRq" class="k"><!--pnid:uYC1AcCj8gOfAiU1ZGvYzI-->平均最好用时</div><div data-page-node-id="xvQVVFHjvRF6KyDe9eZFOq" class="v" id="s3"><!--pnid:OlsJn8UijCLWoai8ROpXIm-->—</div></div>
+  </div>
+
+  <div data-page-node-id="huvLxsrzfz3sxi2Q5FKHht" class="bar">
+    <label data-page-node-id="xRxiurTrLcNlFh2ZUwTp2a"><!--pnid:pWwGAUofhY1Rvf4r0JR3o2-->年级 <select data-page-node-id="HaOwahPiqPfASurTTsjim3" id="fGrade"><option data-page-node-id="sVbnW3DEyHSBxI2zI1er5E" value><!--pnid:yO6WRQavP0tVOCiongfeAv-->全部</option><option data-page-node-id="BtJf4JN8fkIgJm00izEJSr"><!--pnid:Qi7hfuVQDRhFxGzniS6VZl-->四年级</option><option data-page-node-id="o36t5JUmQQE1Lp43KMHkdO"><!--pnid:vyV7hI677Xi6M6vwHcQsmd-->五年级</option></select></label>
+    <label data-page-node-id="Jj09kvsUyYR7dYWf7LRQOe"><!--pnid:xEJd1XAqfto6x4r262PKCU-->班级 <select data-page-node-id="03zpdLosM4FHcz36mzgf5P" id="fCls"><option data-page-node-id="Si1glcSUIuqjJAwq8STfaN" value><!--pnid:8CW8BhqAMdhxHbZigAqa2R-->全部</option></select></label>
+    <button data-page-node-id="fJew0IGreSROY7YyY8cOhT" class="primary" id="refresh"><!--pnid:9cs6lRzi4rJwkVuL0cYdBF-->立即刷新</button>
+    <button data-page-node-id="Y4DBIQWYsmU2bLeSoxvKcz" id="csv"><!--pnid:ymcoGzE1w7h15xqOU7lJas-->导出 CSV</button>
+    <label data-page-node-id="SCdMgbBR9ozPcoSfXCvHyH" class="hint"><input data-page-node-id="gRGfralrffwfwmCxyrf9FA" checked id="auto" type="checkbox"><!--pnid:9u1XhvX1DepTLVUufisEix--> 每 2 秒自动刷新</label>
+  </div>
+
+  <table data-page-node-id="iWY6RgREzuzw5To4NUChAc">
+    <thead data-page-node-id="ootG2dN9WcpirPy44b8q0t"><tr data-page-node-id="ClKypZeWSJZOzRK3UO6AgC"><th data-page-node-id="jDcgEVOL7EojIEocfbww7t"><!--pnid:i5TYKlSzoLdkum6MOUYAVf-->序号</th><th data-page-node-id="fEWt9LasGxrtfGzfSvK9zM"><!--pnid:wQWmdPJWXHQ8IeIOFfe5so-->年级班级 · 姓名 · 生日</th><th data-page-node-id="kBQ8eyY6MNc9yUy46VdpIa"><!--pnid:V9VQp85FnY3ELAo6Sn3PWo-->最好用时</th><th data-page-node-id="oW6n4DGdEMr8HjlYenGvf8"><!--pnid:IYGDluBBHvpUfTqCZHVfj9-->提交次数</th><th data-page-node-id="iK0JJf1DMUrzUrdlqrleO7"><!--pnid:ygATNm87n82WO1xovWCWrQ-->最近提交</th></tr></thead>
+    <tbody data-page-node-id="9s1Yis7LGq7BGJGOvUI7kt" id="tbody"><tr data-page-node-id="RqHfXfQHPvFPZmIWjuWOPl"><td data-page-node-id="4znjoPwlVr2JvXuZf77CJF" class="hint" colspan="5"><!--pnid:qcvPOXR56PbTt8gMJZhcQ5-->正在读取…</td></tr></tbody>
+  </table>
+  <div data-page-node-id="cuit9HlBCsxpvoyjfZGcE2" class="hint" style="margin-top:10px"><!--pnid:cZVbegmR2RDfY5ONLkC66k-->只显示已提交的学生；点任意一行可展开该生的历次提交记录。</div>
+
+  <div class="sec2">知识点掌握情况</div>
+  <div class="kpbox" id="kpBox"><div class="kprow"><span class="hint">正在读取…</span></div></div>
+  <div class="hint" style="margin-top:8px">按全部提交学生统计，不随上方年级 / 班级筛选变化；「平均测几轮」= 该知识点平均重测几次才全对，数值越高说明这部分越难。</div>
+</div>
+
+<script data-page-node-id="GneJ6jvMwf4s7TNulrCUqA" data-pnid-children="uA4tvRSZM6FaM3NYW76a2v">
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  /* 老浏览器兼容：不依赖 NodeList.prototype.forEach，直接按下标遍历 */
+  var eachNode = function(list, fn){
+    for(var i=0; i<list.length; i++) fn(list[i], i);
+  };
+
+  var esc = function(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); };
+  var fmt = function(ms){ return ms==null ? '—' : (ms/1000).toFixed(1)+' 秒'; };
+  var DATA = [];
+  var KP = [];
+
+  function filtered(){
+    var g=$('fGrade').value, c=$('fCls').value;
+    return DATA.filter(function(x){ return (!g||x.grade===g) && (!c||x.cls===c); })
+               .sort(function(a,b){ return (a.bestMs==null?1e15:a.bestMs)-(b.bestMs==null?1e15:b.bestMs); });
+  }
+  function who(x){ return esc(x.grade)+' '+esc(x.cls)+'班 '+esc(x.name)+(x.birth?' '+esc(x.birth):''); }
+
+  function draw(){
+    var list=filtered(), tbody=$('tbody');
+    $('s1').textContent = DATA.length;
+    var valid = DATA.filter(function(x){return x.bestMs!=null;});
+    if(valid.length){
+      $('s2').textContent = fmt(Math.min.apply(null,valid.map(function(x){return x.bestMs;})));
+      var avg = Math.round(valid.reduce(function(s,x){return s+x.bestMs;},0)/valid.length);
+      $('s3').textContent = fmt(avg);
+    }else{ $('s2').textContent='—'; $('s3').textContent='—'; }
+
+    if(!list.length){ tbody.innerHTML='<tr><td colspan="5" class="hint">还没有学生提交。</td></tr>'; return; }
+    var html='';
+    list.forEach(function(x,i){
+      html += '<tr class="row" data-id="'+esc(x.id)+'"><td>'+(i+1)+'</td><td class="who">'+who(x)+'</td>'+
+        '<td class="best">'+fmt(x.bestMs)+'</td><td>'+x.attempts+'</td><td>'+esc(x.lastAt)+'</td></tr>'+
+        '<tr class="detail hidden" data-d="'+esc(x.id)+'"><td colspan="5">'+
+          (x.records||[]).map(function(r){ return '<span class="rec">'+esc(r.at)+' · '+fmt(r.ms)+'</span>'; }).join('')+
+        '</td></tr>';
+    });
+    tbody.innerHTML = html;
+    eachNode(tbody.querySelectorAll('.row'), function(tr){
+      tr.onclick = function(){
+        var d = tbody.querySelector('.detail[data-d="'+tr.dataset.id+'"]');
+        if(d) d.classList.toggle('hidden');
+      };
+    });
+  }
+
+  /* 知识点掌握度：参与人数 / 平均重测轮次 / 一次通过率 / 累计答错 */
+  function drawKp(){
+    var box = $('kpBox'); if(!box) return;
+    if(!KP.length){
+      box.innerHTML = '<div class="kprow"><span class="hint">暂时还没有数据。学生用新版页面再提交一次之后才会记录。</span></div>';
+      return;
+    }
+    var html = '';
+    KP.forEach(function(k){
+      var n = k.students || 0;
+      var avg = n ? (k.roundsSum/n) : 0;
+      var fp = n ? Math.round(k.firstPass/n*100) : 0;
+      html += '<div class="kprow">'+
+        '<span class="kt">'+esc(k.title || ('知识点 '+(k.kp+1)))+'</span>'+
+        '<span class="kn">参与 '+n+' 人</span>'+
+        '<span class="kn">平均测 '+avg.toFixed(1)+' 轮</span>'+
+        '<span class="kn">一次通过 '+fp+'%</span>'+
+        '<span class="kw">累计答错 '+(k.wrongSum||0)+' 题</span>'+
+      '</div>';
+    });
+    box.innerHTML = html;
+  }
+
+  function load(){
+    fetch('receive.php?action=board&activity=lesson1&_='+Date.now())
+      .then(function(r){return r.json();})
+      .then(function(j){
+        if(!j.ok) throw new Error(j.msg||'读取失败');
+        DATA = j.list||[];
+        KP = j.kp||[];
+        $('updated').textContent = '更新于 '+j.serverTime;
+        $('live').className='live'; $('live').textContent='● 实时';
+        draw();
+        drawKp();
+      })
+      .catch(function(e){
+        $('live').className='live err'; $('live').textContent='● 连接中断';
+        $('updated').textContent = e.message;
+      });
+  }
+
+  $('fGrade').onchange = function(){
+    var g=this.value, n = g==='四年级'?6:(g==='五年级'?8:0), h='<option value="">全部</option>';
+    for(var i=1;i<=n;i++) h+='<option value="'+i+'">'+i+' 班</option>';
+    $('fCls').innerHTML=h; draw();
+  };
+  $('fCls').onchange = draw;
+  $('refresh').onclick = load;
+  $('csv').onclick = function(){
+    var rows=[['年级','班级','姓名','生日','最好用时(秒)','提交次数','最近提交']];
+    filtered().forEach(function(x){ rows.push([x.grade,x.cls+'班',x.name,x.birth,(x.bestMs/1000).toFixed(1),x.attempts,x.lastAt]); });
+    var csv='\ufeff'+rows.map(function(r){return r.map(function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';}).join(',');}).join('\r\n');
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+    a.download='第一关_成绩.csv'; a.click(); URL.revokeObjectURL(a.href);
+  };
+  setInterval(function(){ if($('auto').checked) load(); },2000);
+  load();
+})();
+</script>
+</body>
+</html>

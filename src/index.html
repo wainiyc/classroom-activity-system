@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>
+/* OLD_BROWSER_COMPAT · BUILD_20261109C —— 老浏览器兼容 + 故障可见化
+   用 Ctrl+U 查看网页源代码搜 BUILD_20261109C，可确认服务器上是最新版。 */
+(function(){
+  /* ① 出错可见化：机房不便按 F12，任何脚本错误直接显示在页面最上方 */
+  var shown = false;
+  window.__classroomError = function(text){
+    if (shown) return; shown = true;
+    function put(){
+      if (!document.body || !document.createElement) { setTimeout(put, 100); return; }
+      var d = document.createElement('div');
+      d.setAttribute('style', 'position:relative;z-index:100000;padding:10px 14px;' +
+        'background:#fdecea;color:#a12c22;border-bottom:2px solid #e0483d;' +
+        'font:14px/1.7 "Microsoft YaHei",sans-serif;word-break:break-all');
+      d.appendChild(document.createTextNode('【页面脚本出错】' + text + '　请把这行字告诉老师'));
+      document.body.insertBefore(d, document.body.firstChild);
+    }
+    put();
+  };
+  window.onerror = function(msg, url, line){
+    window.__classroomError(msg + '（第 ' + line + ' 行）');
+    return false;
+  };
+})();
+(function(){
+  'use strict';
+  /* ② 缺失的原生 API 打底 */
+  try {
+    if (window.NodeList && !NodeList.prototype.forEach && Array.prototype.forEach) {
+      NodeList.prototype.forEach = Array.prototype.forEach;
+    }
+  } catch (e) {}
+  try {
+    if (window.HTMLCollection && !HTMLCollection.prototype.forEach && Array.prototype.forEach) {
+      HTMLCollection.prototype.forEach = Array.prototype.forEach;
+    }
+  } catch (e) {}
+  if (typeof window.fetch === 'function') return;
+  if (!window.Promise || !window.XMLHttpRequest) return;
+  window.fetch = function(url, opt){
+    opt = opt || {};
+    return new Promise(function(resolve, reject){
+      var xhr = new XMLHttpRequest();
+      try { xhr.open(opt.method || 'GET', url, true); } catch(e){ reject(e); return; }
+      if (opt.headers) {
+        for (var k in opt.headers) {
+          if (Object.prototype.hasOwnProperty.call(opt.headers, k)) {
+            try { xhr.setRequestHeader(k, opt.headers[k]); } catch(e){}
+          }
+        }
+      }
+      xhr.onreadystatechange = function(){
+        if (xhr.readyState !== 4) return;
+        var text = xhr.responseText;
+        resolve({
+          ok: (xhr.status >= 200 && xhr.status < 300),
+          status: xhr.status,
+          text: function(){ return Promise.resolve(text); },
+          json: function(){
+            return Promise.resolve().then(function(){
+              try { return JSON.parse(text); } catch(e){ return null; }
+            });
+          }
+        });
+      };
+      xhr.onerror = function(){ reject(new TypeError('网络请求失败')); };
+      try { xhr.send(opt.body || null); } catch(e){ reject(e); }
+    });
+  };
+})();
+/* ③ 内核检测：360 切到「兼容模式」用 IE 内核，补不全，给出明确指引 */
+(function(){
+  function ready(fn){
+    if (document.addEventListener) { document.addEventListener('DOMContentLoaded', fn, false); }
+    else if (document.attachEvent) {
+      document.attachEvent('onreadystatechange', function(){ if (document.readyState === 'complete') fn(); });
+    } else { window.onload = fn; }
+  }
+  ready(function(){
+    var probe = document.createElement('div');
+    if (('classList' in probe) && ('dataset' in probe) && !document.documentMode) return;
+    window.__classroomError('当前是「兼容模式」（IE 内核），请点地址栏的闪电图标切到「极速模式」后刷新');
+  });
+})();
+/* ④ 启动自检：学习页按钮若没绑上事件，直接报出来，不再表现为「点了没反应」 */
+(function(){
+  function ready(fn){
+    if (document.addEventListener) { document.addEventListener('DOMContentLoaded', fn, false); }
+    else if (document.attachEvent) {
+      document.attachEvent('onreadystatechange', function(){ if (document.readyState === 'complete') fn(); });
+    } else { window.onload = fn; }
+  }
+  ready(function(){
+    setTimeout(function(){
+      if (!document.getElementById) return;
+      var btn = document.getElementById('nextPage');
+      if (btn && typeof btn.onclick !== 'function') {
+        window.__classroomError('「已学习完」按钮未能初始化（脚本中途出错）');
+      }
+    }, 300);
+  });
+})();
+</script>
+<meta charset="UTF-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<link href="data:," rel="icon">
+<title>课堂活动 · 导航</title>
+<style>
+  :root{ --blue:#1a56b0; --bg:#f5f8ff; --line:#d6e2f5; --ok:#1a7f43; }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:var(--bg);color:#22314a;font-size:18px;line-height:1.7}
+  .wrap{max-width:860px;margin:0 auto;padding:18px 16px 50px}
+  .top{background:linear-gradient(120deg,#1a56b0,#3a7bd6);color:#fff;border-radius:16px;padding:22px 26px;margin-bottom:20px}
+  .top h1{font-size:26px;margin:0 0 4px}
+  .top p{margin:0;font-size:16px;opacity:.92}
+  .sec{font-size:15px;color:#5b6b85;margin:0 0 10px 2px}
+
+  /* 课程卡片 */
+  .lesson{display:flex;align-items:center;gap:18px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s,box-shadow .15s}
+  .lesson:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 6px 18px rgba(26,86,176,.14)}
+  .num{flex:none;width:62px;height:62px;border-radius:14px;background:var(--blue);color:#fff;font-size:26px;font-weight:bold;display:flex;align-items:center;justify-content:center}
+  .info{flex:1;min-width:0}
+  .info h2{font-size:21px;color:var(--blue);margin:0 0 3px}
+  .info p{margin:0;font-size:15px;color:#5b6b85;line-height:1.6}
+  .go{flex:none;border:2px solid var(--blue);background:var(--blue);color:#fff;border-radius:12px;padding:10px 18px;font-size:17px;white-space:nowrap}
+  .lesson:hover .go{background:#12468f;border-color:#12468f}
+
+  /* 以后加课的占位 */
+  .soon{display:flex;align-items:center;gap:18px;background:#f2f5fa;border:2px dashed #c9d5e8;border-radius:14px;padding:16px 20px;margin-bottom:14px;color:#8b9ab2}
+  .soon .num{background:#c9d5e8;color:#fff;font-size:20px}
+  .soon .info h2{font-size:19px;color:#8b9ab2;margin:0 0 3px}
+  .soon .info p{margin:0;font-size:15px}
+
+  .foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:#8493ab}
+  @media (max-width:560px){
+    .lesson,.soon{gap:12px;padding:14px}
+    .num{width:50px;height:50px;font-size:21px}
+    .info h2{font-size:18px}
+    .go{padding:8px 12px;font-size:15px}
+  }
+</style>
+</head>
+<body>
+<script src="db-guard.js"></script>
+<div class="wrap">
+
+  <div class="top">
+    <h1>课堂活动</h1>
+    <p>请选择今天要进行的课程，点一下卡片就能进入。</p>
+  </div>
+
+  <p class="sec">课程列表</p>
+
+  <!-- 第一课 -->
+  <a class="lesson" href="lesson1.html">
+    <div class="num">01</div>
+    <div class="info">
+      <h2>第一课 · 学会打字，交上你的名字</h2>
+      <p>认识鼠标与键盘 → 学会打自己的名字 → 选年级班级并提交 → 查看排行榜</p>
+    </div>
+    <div class="go">进入第一课 →</div>
+  </a>
+
+  <!--
+    以后加第二课：把下面这一段复制一份，改编号、标题、简介和链接即可，
+    不用改动其他文件（新课程的页面单独做一个 HTML，后台数据用 activity 区分）。
+
+  <a class="lesson" href="lesson2.html">
+    <div class="num">02</div>
+    <div class="info">
+      <h2>第二课 · 这里写课程名称</h2>
+      <p>这里写一句话简介</p>
+    </div>
+    <div class="go">进入第二课 →</div>
+  </a>
+  -->
+
+  <div class="soon">
+    <div class="num">+</div>
+    <div class="info">
+      <h2>更多课程</h2>
+      <p>后续课程会陆续加到这里</p>
+    </div>
+  </div>
+
+  <div class="foot">提示：进入课程后请按页面提示一步步完成</div>
+
+</div>
+</body>
+</html>
